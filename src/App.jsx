@@ -1,35 +1,31 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import Navbar from './components/Navbar';
+import Sidebar from './components/Sidebar';
+import ChatWindow from './components/ChatWindow';
+import useChat from './hooks/useChat';
 
 function App() {
-  const [count, setCount] = useState(0)
+  const { chatData, messages, setMessages, loading } = useChat();
+
+  if (loading) return (
+    <div className="h-screen flex items-center justify-center bg-base-100">
+      <span className="loading loading-spinner loading-lg text-primary"></span>
+    </div>
+  );
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+    <div className="h-screen flex flex-col bg-base-100 overflow-hidden">
+      <Navbar />
+      <div className="flex flex-1 overflow-hidden">
+        {/* নিশ্চিত করুন যে chatData এবং documents আছে */}
+        <div className="hidden lg:flex flex-col border-r bg-base-200 w-80">
+          <Sidebar documents={chatData?.documents || []} />
+        </div>
+        <main className="flex-1 overflow-hidden">
+          {/* এখানে messages এবং setMessages পাঠানো হচ্ছে */}
+          <ChatWindow messages={messages || []} setMessages={setMessages} />
+        </main>
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    </div>
+  );
 }
-
-export default App
+export default App;
